@@ -17,13 +17,42 @@ Allows us to Implement
 
 ## Terminology Regarding Intersection Observer API
 
-### Intersection Observer
+### Intersection Observer Constructor
 
-This is the API itself represented by Intersection Observer Constructor.It allows us to configure and create an observer instance that watches for changes in Intersection of target element with its root element which could be parent element or browser viewport.
+This is used to create new observer instance.It allows us to configure and create an observer instance that watches for changes in Intersection of target element with its root element which could be parent element or browser viewport.
+It takes two arguments:
+
+- `callback`: A function that will be executed whenever the observed element's intersection status changes.
+- `options` (optional): An object that allows you to configure how the observer detects intersection.
+
+```javascript
+const observer = new IntersectionObserver(callback, options);
+```
 
 ### Target Element
 
-Specific DOM Element that we want to observe for Intersection Changes. We pass element to `observe` method of `IntersectionObserver` Instance.
+Specific DOM Element that we want to observe for Intersection Changes.
+
+**`observer(targetElement)`:**
+Once we have an `IntersectionObserver` instance, we use `observe` method to tell `IntersectionObserver API` which DOM element we want to observe. You can observe multiple elements with a single observer instance.
+
+```javascript
+observer.observe(document.querySelector("#myElement"));
+```
+
+**`unobserve(targetElement)`:**
+This method tells the observer to stop watching a specific target element. This is crucial for performance, especially in scenarios like lazy loading, where we only need to load an image once it's visible and then we can stop observing it.
+
+```javascript
+observer.unobserve(document.querySelector("#myElement"));
+```
+
+**`disconnect()`:**
+This method tells the observer to stop watching _all_ of its target elements. It's useful for cleanup, for example, when the component that created the observer is unmounted.
+
+```javascript
+observer.disconnect();
+```
 
 ### Root Element
 
@@ -49,6 +78,22 @@ The Callback Function receives two arguments :
 
 1. An array of `IntersectionEntry` Objects, one for each target element whose Intersection Status Changed.
 2. Reference to `IntersectionObserver` Instance.
+
+```javascript
+const callback = (entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      // The target element is now visible (or intersecting)
+      // Perform your action, e.g., load the image
+      console.log("Element is visible:", entry.target);
+      observer.unobserve(entry.target); // Stop observing once it's visible
+    } else {
+      // The target element is no longer visible
+      console.log("Element is not visible:", entry.target);
+    }
+  });
+};
+```
 
 ### Options
 
