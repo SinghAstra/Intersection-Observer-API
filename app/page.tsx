@@ -16,6 +16,15 @@ const Home = () => {
       >
         Lazy Loading
       </Link>
+      <Link
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "hover:bg-muted/40"
+        )}
+        href="/infinite-scrolling"
+      >
+        Infinite Scrolling
+      </Link>
     </div>
   );
 };
